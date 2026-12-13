@@ -8,12 +8,11 @@
 
 本版从全局替换改为独立模式。保存渠道只让“自定义 API”可用，**不会自动切换 Aicy 的当前模式**。选择原有模式后继续使用原服务；已有会话按自己的会话配置路由，不会随菜单切换被重定向。
 
-## 下载 v0.5.4
+## 下载
 
-- **新安装：** 前往 [LSPosed 官方模块页](https://modules.lsposed.org/module/io.github.mqmqgo.aicybridge/)，也可以[直接下载官方 APK](https://github.com/Xposed-Modules-Repo/io.github.mqmqgo.aicybridge/releases/download/14-0.5.4/aicy-openai-bridge-v0.5.4-lsposed-api102.apk)。官方版包名为 `io.github.mqmqgo.aicybridge`，需要单独安装。
-- **已安装原包名版：** 前往[原包名版下载与校验](dist/README.md#原包名版覆盖更新)或[源码仓库 Releases](https://github.com/MQMQgo/aicy-bridge/releases)。原包名 `io.github.aicybridge` 的 v0.5.4 可覆盖 v0.5.0 起的同包名、同签名版本。v0.4.x 签名不同，无法直接覆盖；Aicy 13.1.1 请使用历史 v0.4.x。
+[前往 LSPosed 官方模块页下载](https://modules.lsposed.org/module/io.github.mqmqgo.aicybridge/)
 
-两个版本的配置和日志互不通用。切换到官方版要重新配置渠道，并在 LSPosed 里只启用其中一个。详见[分发说明](docs/lsposed-distribution.md)。
+此后统一发布包名为 `io.github.mqmqgo.aicybridge` 的版本。原包名版无法覆盖升级到新包名，需单独安装，旧配置和日志不会随安装转移。切换后请在 LSPosed 中只启用新版。[旧版本归档](dist/README.md#历史版本) · [分发说明](docs/lsposed-distribution.md)
 
 ## 安装与使用
 
@@ -64,7 +63,7 @@ sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug
 python3 tools/test_log_bridge_generator.py
 python3 tools/test_mode_bridge_generator.py
-python3 tools/verify_module_apk.py app/build/outputs/apk/debug/app-debug.apk --application-id io.github.aicybridge
+python3 tools/verify_module_apk.py app/build/outputs/apk/debug/app-debug.apk --application-id io.github.mqmqgo.aicybridge
 ```
 
 Windows 使用 `gradlew.bat`。`assembleDebug` 使用开发签名；`assembleRelease` 输出未签名 APK，需用自己的长期私钥签名。保留原始 APK 的开发者可运行 `python3 tools/verify_mode_target.py 'AI 助手_13.2.1.apk'` 核对当前反射映射。相同命令也支持已核对的 13.2.0 APK。

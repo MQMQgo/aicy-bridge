@@ -2,33 +2,13 @@
 
 **本项目是 AI 辅助氛围编程（Vibe Coding）的产物。** v0.5.4 预览适配 Aicy **13.2.1（13002001）** 和 **13.2.0（13002000）**，实际对话仍待 Flyme 真机复测。
 
-## LSPosed 官方版：单独安装
+[前往 LSPosed 官方模块页下载](https://modules.lsposed.org/module/io.github.mqmqgo.aicybridge/) · [发布记录与校验值](https://github.com/Xposed-Modules-Repo/io.github.mqmqgo.aicybridge/releases)
 
-[LSPosed 官方模块页](https://modules.lsposed.org/module/io.github.mqmqgo.aicybridge/) · [下载官方 v0.5.4 APK](https://github.com/Xposed-Modules-Repo/io.github.mqmqgo.aicybridge/releases/download/14-0.5.4/aicy-openai-bridge-v0.5.4-lsposed-api102.apk) · [官方 Release 与校验值](https://github.com/Xposed-Modules-Repo/io.github.mqmqgo.aicybridge/releases/tag/14-0.5.4)
-
-官方版包名为 `io.github.mqmqgo.aicybridge`，无法覆盖原包名版。两个版本的配置和日志互不通用；切换版本时需重新填写渠道，且只启用其中一个模块。
-
-## 原包名版：覆盖更新
-
-[下载 v0.5.4 APK（原包名）](https://github.com/MQMQgo/aicy-bridge/releases/download/v0.5.4/aicy-openai-bridge-v0.5.4-api102.apk) · [仓库备用下载](aicy-openai-bridge-v0.5.4-api102.apk?raw=true) · [Release 说明](https://github.com/MQMQgo/aicy-bridge/releases/tag/v0.5.4)
-
-从 Aicy 的「选择模式」进入「自定义 API」即可使用模块保存的 OpenAI 兼容接口。原有模式继续走各自的接口。模块提供渠道保存、模型列表、流式连接测试和独立调用日志。
-
-此 APK 使用原包名 `io.github.aicybridge`，可覆盖 v0.5.0 起的同包名、同签名版本。v0.4.x 的签名不同，无法覆盖更新。
-
-在 LSPosed 中为 Aicy 启用模块，保存并启用渠道后强行停止并重开 Aicy，再从模式菜单选择「自定义 API」。完整步骤见 [使用说明](../README.md)。
-
-### 原包名版校验
-
-- 文件 `aicy-openai-bridge-v0.5.4-api102.apk`，7,521,840 字节。
-- SHA-256 `57c143353f690f8587560b0ca9a953aea437b14dd56b67086bcff0dee1ef0d6b`。
-- 证书 SHA-256 `9e8c735ea28a6df7fa325c3b68ea8aebb77511d3da7cde707d32bf0d61b67c4f`。
-- 版本 0.5.4（14），minSdk26 / targetSdk35 / compileSdk37，现代 libxposed API102。
-- 88 项 Gradle 测试、API102 打包、Provider 地址、v2/v3 签名和 16 KiB 对齐检查通过。
-
-[验证记录](../VALIDATION.md) · [机器可读校验](artifact-verification.json) · [全部校验值](SHA256SUMS.txt)
+以后只发布 `io.github.mqmqgo.aicybridge`，旧包留作归档。若已安装 `io.github.aicybridge`，请单独安装新版并重新配置渠道，旧日志不会随安装转移。请在 LSPosed 中只启用新版。完整步骤见[使用说明](../README.md)。
 
 ## 历史版本
+
+- v0.5.4 原包名版（仅归档）：[历史 Release](https://github.com/MQMQgo/aicy-bridge/releases/tag/v0.5.4) · [仓库备用下载](aicy-openai-bridge-v0.5.4-api102.apk?raw=true) · [校验记录](artifact-verification.json)。
 
 Aicy 13.2.0 的首次安装包见 [v0.5.0 Release](https://github.com/MQMQgo/aicy-bridge/releases/tag/v0.5.0-preview.1)。
 

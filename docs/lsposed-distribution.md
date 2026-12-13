@@ -6,14 +6,11 @@
 
 2026-12-13，[收录申请 #3125](https://github.com/Xposed-Modules-Repo/submission/issues/3125)获批。[LSPosed 官方模块页](https://modules.lsposed.org/module/io.github.mqmqgo.aicybridge/)已公开列出 v0.5.4，可从模块页或[官方分发 Release](https://github.com/Xposed-Modules-Repo/io.github.mqmqgo.aicybridge/releases/tag/14-0.5.4)下载。源码仓库为 [MQMQgo/aicy-bridge](https://github.com/MQMQgo/aicy-bridge)。
 
-## 两种安装身份
+## 统一安装包名
 
-| 分发 | 应用 ID | 用途 |
-| --- | --- | --- |
-| 原包名 | `io.github.aicybridge` | 使用原证书覆盖更新，保留既有配置和日志 |
-| LSPosed 官方分发包 | `io.github.mqmqgo.aicybridge` | 对应维护者 GitHub 账号 MQMQgo，符合官方归属规则 |
+后续公开版本只用 `io.github.mqmqgo.aicybridge`，通过 [LSPosed 官方分发仓库](https://github.com/Xposed-Modules-Repo/io.github.mqmqgo.aicybridge/releases) 发布。后续覆盖更新必须沿用官方版的发布签名，并增加版本号。原包名 `io.github.aicybridge` 及独立预览包留作历史版本，不再发布更新。
 
-包名变化会分配不同 Android UID，两个版本的配置、Keystore 和日志互不通用。新包不会读取或删除旧包的数据；首次使用需要重新输入渠道。请仅启用一个版本，避免重复 Hook。
+旧包无法覆盖安装新版，旧配置和日志不会随安装转移。切换时请在新版重新填写渠道，并在 LSPosed 中只启用新版。
 
 ## 官方收录流程
 
@@ -27,14 +24,9 @@
 ## 构建
 
 ```sh
-# 原安装身份
 ./gradlew :app:assembleRelease
-
-# 官方分发身份
-./gradlew -PmoduleApplicationId=io.github.mqmqgo.aicybridge :app:assembleRelease
 ```
 
-两个命令共用构建输出目录，执行下一次构建前需复制对应产物，并分别完成签名和身份检查。入口类和源码 namespace 保持 `io.github.aicybridge`；Provider 的 authority 随安装包 applicationId 改变。
+构建默认使用 `io.github.mqmqgo.aicybridge`；发布前使用官方版的既有发布密钥签名。源码 namespace 保持 `io.github.aicybridge`。请勿用调试签名制作更新包。
 
-
-历史 v0.4.2 / Aicy 13.1.1 的安装包仍见[下载页的历史版本](../dist/README.md#历史版本)。
+旧版本见[下载页归档](../dist/README.md#历史版本)。

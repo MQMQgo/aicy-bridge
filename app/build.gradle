@@ -4,13 +4,6 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21'
 }
 
-// Keep the original install identity for existing users. The LSPosed repository
-// requires a namespace owned by the submitting GitHub account.
-def moduleApplicationId = providers.gradleProperty('moduleApplicationId').getOrElse('io.github.aicybridge')
-if (!(moduleApplicationId in ['io.github.aicybridge', 'io.github.mqmqgo.aicybridge', 'io.github.mqmqgo.aicybridge.preview'])) {
-    throw new GradleException('Unsupported moduleApplicationId')
-}
-
 android {
     namespace 'io.github.aicybridge'
     // The official libxposed API 102 AAR declares minCompileSdk=37.
@@ -19,12 +12,12 @@ android {
     buildToolsVersion '37.0.0'
 
     defaultConfig {
-        applicationId moduleApplicationId
+        applicationId 'io.github.mqmqgo.aicybridge'
         minSdk 26
         targetSdk 35
         versionCode 14
         versionName '0.5.4'
-        manifestPlaceholders = [moduleLabel: moduleApplicationId.endsWith('.preview') ? 'Aicy OpenAI Bridge 预览' : 'Aicy OpenAI Bridge']
+        manifestPlaceholders = [moduleLabel: 'Aicy OpenAI Bridge']
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         buildConfigField 'String', 'TARGET_PACKAGE', '"com.meizu.voiceassistant"'
         buildConfigField 'String', 'TARGET_CERT_SHA256', '"94153299d67ab1b37a39ed5fe17e893df87084fb129077be51863bcbd9132336"'
